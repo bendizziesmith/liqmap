@@ -7,6 +7,16 @@ describe('decimalsFromTickSize', () => {
     expect(decimalsFromTickSize('0.01')).toBe(2); // ETHUSDT
     expect(decimalsFromTickSize('0.0001')).toBe(4); // XRPUSDT, ADAUSDT
     expect(decimalsFromTickSize('0.00001')).toBe(5); // DOGEUSDT
+    expect(decimalsFromTickSize('0.10')).toBe(1); // XAUTUSDT
+  });
+
+  it('prices gold to the tick and not to its magnitude', () => {
+    // XAUTUSDT trades near $4,300 on a 0.10 tick. The magnitude fallback happens to
+    // agree here, but the tick is the reason, and it stays right if gold or the tick
+    // moves. Formatting by magnitude is what made XRP jitter across $1.
+    const fmt = makePriceFormatter(decimalsFromTickSize('0.10'));
+    expect(fmt(4373.1)).toBe('4373.1');
+    expect(fmt(4373.14159)).toBe('4373.1');
   });
 
   it('handles whole-number ticks', () => {

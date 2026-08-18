@@ -2,7 +2,18 @@ import type { Interval } from './engine/types';
 import type { ColormapId } from './engine/classes';
 import type { StandingShareId } from './engine/tiers';
 
-export const PRESET_SYMBOLS = ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'ADAUSDT', 'DOGEUSDT'];
+/**
+ * The preset row. Any Bybit linear perp works; these are the ones on the toolbar.
+ *
+ * XAUTUSDT is Tether Gold, the gold-backed perpetual, added 2026-08-18. It is the
+ * liquid one of the two gold perps on Bybit: $26.4M of 24h turnover and $145M of
+ * open interest against PAXGUSDT's $4.3M and $21.6M, and thin markets make the
+ * liquidation estimate noisier because the same model is anchored to a smaller book.
+ *
+ * It maps the CRYPTO gold perp's liquidations. That tracks spot gold closely, but it
+ * is not any broker's XAUUSD order book.
+ */
+export const PRESET_SYMBOLS = ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'ADAUSDT', 'DOGEUSDT', 'XAUTUSDT'];
 
 export const INTERVALS: Interval[] = ['5m', '15m', '1h', '4h', '1d'];
 
